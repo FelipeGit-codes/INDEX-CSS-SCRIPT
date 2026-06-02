@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Oswald:wght@700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    background-color: #020202;
+    color: #fff;
+    font-family: 'Share Tech Mono', monospace;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+.crt-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.05));
+    background-size: 100% 4px, 6px 100%;
+    z-index: 999;
+    pointer-events: none;
+}
+
+.flash-overlay {
+    position: absolute;
+    top:0; left:0; width:100%; height:100%;
+    background: white;
+    opacity: 0;
+    z-index: 998;
+    pointer-events: none;
+    transition: opacity 0.1s ease-out;
+}
+
+#gameCanvas {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+}
+
+.menu-container {
+    position: absolute;
+    top: 50%; left: 6%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 520px;
+    background: rgba(3, 3, 5, 0.9);
+    border: 2px solid #ff003c;
+    padding: 35px;
+    box-shadow: inset 0 0 20px rgba(255, 0, 60, 0.2), 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+.game-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: #ff003c;
+    text-shadow: 3px 3px 0px #00ffff;
+    letter-spacing: 4px;
+    animation: titleShake 2s infinite;
+}
+
+@keyframes titleShake {
+    0%, 100% { transform: skew(0deg); }
+    2% { transform: skew(2deg); }
+    4% { transform: skew(-1deg); }
+    5% { transform: skew(0deg); }
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    color: #ffb700;
+    margin-bottom: 35px;
+    letter-spacing: 1.5px;
+    border-bottom: 1px solid rgba(255, 183, 0, 0.3);
+    padding-bottom: 10px;
+}
+
+.section-title {
+    font-family: 'Oswald', sans-serif;
+    color: #ff003c;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+button {
+    display: block;
+    width: 100%;
+    background: #09090b;
+    color: #00ffff;
+    border: 1px solid #00ffff;
+    padding: 12px;
+    margin: 6px 0;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.1s ease-out;
+}
+
+button:hover {
+    background: #00ffff;
+    color: #000;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+    transform: translateX(6px);
+}
+
+.btn-highlight { color: #ffb700; border-color: #ffb700; }
+.btn-highlight:hover { background: #ffb700; color: #000; box-shadow: 0 0 20px rgba(255, 183, 0, 0.8); }
+
+.btn-back { color: #ff003c; border-color: #ff003c; text-align: center; margin-top: 20px; }
+.btn-back:hover { background: #ff003c; color: #fff; box-shadow: 0 0 20px #ff003c; }
+
+.content-section { width: 650px; }
+.hidden { display: none !important; }
+
+.submenu { display: flex; gap: 6px; margin: 15px 0; }
+.flex-wrap { flex-wrap: wrap; }
+.submenu button { font-size: 0.8rem; text-align: center; padding: 8px 4px; width: calc(33.33% - 4px); min-width: 100px; }
+
+.display-box {
+    background: #000;
+    border-left: 4px solid #ffb700;
+    border-top: 1px solid #222;
+    border-right: 1px solid #222;
+    border-bottom: 1px solid #222;
+    padding: 20px;
+    min-height: 150px;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #ccc;
+}
+
+#style-meter {
+    position: absolute;
+    top: 40px; right: 50px;
+    z-index: 10;
+    text-align: right;
+}
+#rank-text {
+    font-family: 'Oswald', sans-serif;
+    font-size: 6.5rem;
+    font-weight: 900;
+    color: #00ffff;
+    line-height: 0.9;
+    text-shadow: 4px 4px 0px rgba(0,0,0,0.8);
+}
+#style-pts { font-size: 1.4rem; color: #ffb700; font-weight: bold; letter-spacing: 2px; }
+
+#decay-warning {
+    color: #ff003c;
+    font-size: 0.9rem;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-top: 5px;
+    display: none;
+    animation: pulse 0.5s infinite alternate;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+#weapon-select-hud {
+    position: absolute;
+    bottom: 40px; right: 50px;
+    z-index: 10;
+    background: rgba(5, 5, 5, 0.95);
+    border: 2px solid #ffb700;
+    padding: 12px;
+    width: 290px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.9);
+}
+.hud-header {
+    font-size: 0.75rem;
+    color: #ffb700;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid rgba(255, 183, 0, 0.3);
+    padding-bottom: 4px;
+}
+.hud-weapons { display: flex; flex-direction: column; gap: 6px; }
+.hud-weapons .hud-btn {
+    font-size: 0.85rem;
+    padding: 8px; margin: 0;
+    border-color: #222; color: #555;
+    background: #050505;
+}
+.hud-weapons .hud-btn.active {
+    color: #000; background: #ffb700; border-color: #ffb700;
+    box-shadow: 0 0 15px rgba(255, 183, 0, 0.4);
+}

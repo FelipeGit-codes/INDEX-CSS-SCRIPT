@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ULTRAKILL // STYLE_METER</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <canvas id="gameCanvas"></canvas>
+    <div id="bloodOverlay"></div>
+
+    <main class="terminal-container">
+        <header class="terminal-header">
+            <h1 class="glitch-text">MANKIND IS DEAD.</h1>
+            <h1 class="blood-text">BLOOD IS FUEL.</h1>
+            <h1 class="glitch-text">HELL IS FULL.</h1>
+        </header>
+
+        <section class="style-section">
+            <div class="style-wrapper">
+                <div class="style-rank" id="styleRank">D</div>
+                <div class="style-info">
+                    <p class="style-title" id="styleTitle">DESTRUCTIVE</p>
+                    <div class="style-bar-bg">
+                        <div class="style-bar-fill" id="styleBar"></div>
+                    </div>
+                </div>
+            </div>
+            <p class="last-action" id="lastAction">+ DISPARO INICIAL</p>
+        </section>
+
+        <section class="lore-box">
+            <h2>[DATA_LOG // RECOVERY]</h2>
+            <hr>
+            <p><span class="highlight">> PROTOCOLO V1:</span> Máquina de guerra suprema alimentada por sangue. Seu exterior absorve fluidos vitais instantaneamente no impacto para autorreparo imediato.</p>
+            <p><span class="highlight">> SANGUE POR ESTILO:</span> O Inferno monitora a performance das máquinas através dos Terminais. Destruir moedas em sequência eleva o Rank de Estilo até o nível supremo [P].</p>
+        </section>
+
+        <footer class="terminal-footer">
+            <p class="instruction">DESTRUA AS MOEDAS PARA SUBIR SEU RANK ATÉ O [P] ANTES QUE A BARRA ESCOA!</p>
+        </footer>
+    </main>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: crosshair;
+}
+
+body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Share Tech Mono', monospace;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+    animation: crt-flicker 0.15s infinite;
+}
+
+body::before {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.5) 50%);
+    z-index: 9999;
+    background-size: 100% 4px;
+    pointer-events: none;
+}
+
+#gameCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+}
+
+#bloodOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle, rgba(255, 0, 0, 0) 40%, rgba(180, 0, 0, 0.8) 100%);
+    box-shadow: inset 0 0 100px #ff0000;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+}
+
+#bloodOverlay.splatter {
+    animation: fadeBlood 0.3s ease-out forwards;
+}
+
+.terminal-container {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    border: 4px solid #ff0000;
+    padding: 25px;
+    background: rgba(5, 0, 0, 0.85);
+    box-shadow: 0 0 35px rgba(255, 0, 0, 0.5);
+    max-width: 650px;
+    width: 90%;
+    pointer-events: none;
+    animation: border-glow 1.5s infinite alternate;
+}
+
+.terminal-header h1 {
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.glitch-text {
+    color: #ffffff;
+    text-shadow: 2px 2px #ff0000;
+}
+
+.blood-text {
+    color: #ff0000;
+    text-shadow: 0 0 15px #ff0000;
+    animation: glitch 0.25s infinite;
+}
+
+/* --- NOVO DESIGN DO MEDIDOR DE ESTILO --- */
+.style-section {
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.style-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px 20px;
+    border-left: 5px solid #ff0000;
+    transform: skewX(-10deg); /* Inclinação Cyber tradicional */
+}
+
+.style-rank {
+    font-size: 3.5rem;
+    font-weight: bold;
+    font-style: italic;
+    line-height: 1;
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    transition: color 0.1s ease;
+}
+
+.style-info {
+    text-align: left;
+    width: 150px;
+}
+
+.style-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+
+.style-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: #220000;
+    border: 1px solid #440000;
+}
+
+.style-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: #ff0000;
+    box-shadow: 0 0 8px #ff0000;
+    transition: width 0.05s linear;
+}
+
+.last-action {
+    margin-top: 5px;
+    font-size: 0.9rem;
+    color: #00ffff;
+    text-shadow: 0 0 5px #00ffff;
+    font-weight: bold;
+}
+
+/* Classes dinâmicas de cores aplicadas pelo JS para os Ranks */
+.rank-D { color: #5c78ff; text-shadow: 0 0 10px #5c78ff; }
+.rank-C { color: #5eff5c; text-shadow: 0 0 10px #5eff5c; }
+.rank-B { color: #ffeb5c; text-shadow: 0 0 10px #ffeb5c; }
+.rank-A { color: #ff9d5c; text-shadow: 0 0 10px #ff9d5c; }
+.rank-S { color: #ff5c5c; text-shadow: 0 0 10px #ff5c5c; }
+.rank-SS { color: #ff2e2e; text-shadow: 0 0 15px #ff2e2e; }
+.rank-SSS { color: #ff0000; text-shadow: 0 0 20px #ff0000; }
+.rank-P { color: #ffffff; text-shadow: 0 0 25px #fff, 0 0 15px #ffcc00; animation: flash-gold 0.3s infinite alternate; }
+
+@keyframes flash-gold {
+    0% { color: #ffffff; }
+    100% { color: #ffcc00; }
+}
+
+.lore-box {
+    background: rgba(20, 0, 0, 0.6);
+    border: 2px dashed #ff0000;
+    padding: 15px;
+    text-align: left;
+    margin-bottom: 15px;
+    max-height: 150px;
+    overflow-y: auto;
+    pointer-events: auto;
+}
+
+.lore-box h2 { color: #ffcc00; font-size: 1.2rem; margin-bottom: 5px; text-shadow: 0 0 5px #ffcc00; }
+.lore-box hr { border: 1px solid #ff0000; margin-bottom: 10px; }
+.lore-box p { font-size: 0.95rem; line-height: 1.4; margin-bottom: 10px; color: #ddd; }
+.highlight { color: #ff0000; font-weight: bold; }
+.instruction { color: #ffff00; font-size: 0.9rem; text-shadow: 0 0 5px #ffff00; }
+
+@keyframes glitch {
+    0% { transform: translate(0); text-shadow: -2px -2px #ff0000, 2px 2px #00ffff; }
+    25% { transform: translate(-2px, 1px); text-shadow: 3px -1px #ff0000, -2px 2px #ffff00; }
+    50% { transform: translate(2px, -1px); text-shadow: -1px 2px #ff0000, 2px -2px #00ff00; }
+    100% { transform: translate(0); }
+}
+
+@keyframes crt-flicker {
+    0% { opacity: 0.99; }
+    50% { opacity: 1; }
+    100% { opacity: 0.98; }
+}
+
+@keyframes border-glow {
+    0% { box-shadow: 0 0 15px rgba(255, 0, 0, 0.4); border-color: #800000; }
+    100% { box-shadow: 0 0 35px rgba(255, 0, 0, 0.8); border-color: #ff0000; }
+}
+
+@keyframes fadeBlood {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
